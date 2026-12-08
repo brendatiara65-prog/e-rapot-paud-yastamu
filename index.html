@@ -302,7 +302,7 @@ body[data-gender="P"] .report-paper:before,body[data-gender="P"] .report-paper:a
   <button class="btn blue" onclick="document.getElementById('excelFile').click()">Impor Excel</button><button class="btn" onclick="downloadExcelTemplate()">Unduh Templat Excel</button>
   <input type="file" id="excelFile" accept=".xlsx,.xls" hidden onchange="importExcel(event)">
 </div></div><div class="card"><input type="hidden" id="studentId"><div class="grid"><div class="field col-4"><label>NIS/NISN</label><input id="sNisn"></div><div class="field col-4"><label>Nama lengkap *</label><input id="sNama" required></div><div class="field col-4"><label>Nama panggilan</label><input id="sPanggilan"></div><div class="field col-4"><label>Jenis kelamin</label><select id="sJk"><option value="L">Laki-laki</option><option value="P">Perempuan</option></select></div><div class="field col-4"><label>Agama</label><input id="sAgama" value="Islam"></div><div class="field col-4"><label>Tempat lahir</label><input id="sTempat"></div><div class="field col-4"><label>Tanggal lahir</label><input id="sTgl" type="date"></div><div class="field col-4"><label>Anak ke-</label><input id="sAnakKe" type="number" min="1"></div><div class="field col-4"><label>Jumlah saudara</label><input id="sSaudara" type="number" min="0"></div><div class="field col-4"><label>Status dalam keluarga</label><input id="sStatusKeluarga" placeholder="Anak kandung"></div><div class="field col-4"><label>Tanggal masuk</label><input id="sMasuk" type="date"></div><div class="field col-4"><label>Kelas</label><select id="sKelas"><option>Kelompok A</option><option>Kelompok B</option><option>Play Group</option></select></div><div class="field col-4"><label>Guru kelas</label><input id="sGuru"></div><div class="field col-8"><label>Alamat</label><input id="sAlamat"></div><div class="field col-4"><label>Tahun pelajaran</label><input id="sTahun" placeholder="2026/2027"></div><div class="field col-6"><label>Foto siswa (maks. 1 MB)</label><input id="sFoto" type="file" accept="image/*"><img id="fotoPreview" class="photo-preview hidden" alt="Preview foto"></div></div><div class="row"><button class="btn pink" onclick="saveStudent()">Simpan Peserta Didik</button><button class="btn" onclick="resetStudentForm()">Bersihkan Form</button></div></div><div class="card" style="margin-top:15px"><div class="pagehead"><h3>Daftar Peserta Didik</h3><input id="searchStudent" class="control" style="max-width:260px" placeholder="Cari nama / NIS/NISN..."></div><div class="tablewrap"><table><thead><tr><th>Foto</th><th>Nama</th><th>NIS/NISN</th><th>Jenis Kelamin</th><th>Kelas</th><th>Tahun</th><th>Aksi</th></tr></thead><tbody id="studentsTable"></tbody></table></div></div></section>
-<section id="page-orangtua" class="page"><div class="pagehead"><div><h2>Data Orang Tua / Wali</h2><p class="sub">Pilih anak untuk mengisi data keluarga, atau lengkapi seluruh data melalui Excel.</p></div><div class="row"><button class="btn" type="button" onclick="downloadParentTemplate()">Unduh Template Excel Wali Murid</button><button class="btn blue" type="button" onclick="document.getElementById('parentExcelFile').click()">Impor Excel Wali Murid</button><input type="file" id="parentExcelFile" accept=".xlsx,.xls" hidden onchange="importParentExcel(event)"></div></div><div class="notice">Template otomatis memuat daftar nama siswa yang sudah terdaftar. Isi kolom data ayah, ibu, dan wali pada baris siswa yang sesuai. Saat diimpor, data dicocokkan dengan ID siswa/NISN sehingga tidak membuat siswa baru atau menggandakan data.</div><div class="card"><div class="field"><label>Peserta didik</label><select id="parentStudent" class="control"></select></div><div class="tabs"><button class="active" data-ortutab="ayah">Ayah</button><button data-ortutab="ibu">Ibu</button><button data-ortutab="wali">Wali</button></div><div id="parentForm"></div><button class="btn pink" onclick="saveParent()">Simpan Data Keluarga</button></div></section>
+<section id="page-orangtua" class="page"><div class="pagehead"><div><h2>Data Orang Tua / Wali</h2><p class="sub">Pilih anak untuk mengisi data keluarga, atau gunakan template Excel untuk mengisi sekaligus.</p></div><div class="row"><button class="btn" type="button" onclick="downloadParentTemplate()">Unduh Template Excel Wali Murid</button><button class="btn blue" type="button" onclick="document.getElementById('parentExcelFile').click()">Impor Excel Wali Murid</button><input type="file" id="parentExcelFile" accept=".xlsx,.xls" hidden onchange="importParentExcel(event)"></div></div><div class="notice">Template berisi daftar siswa yang sudah terdaftar. Jangan mengubah ID Siswa dan Nomor Induk Siswa. Impor hanya memperbarui data orang tua/wali, bukan menambah siswa.</div><div class="card"><div class="field"><label>Peserta didik</label><select id="parentStudent" class="control"></select></div><div class="tabs"><button class="active" data-ortutab="ayah">Ayah</button><button data-ortutab="ibu">Ibu</button><button data-ortutab="wali">Wali</button></div><div id="parentForm"></div><button class="btn pink" onclick="saveParent()">Simpan Data Keluarga</button></div></section>
 <section id="page-penilaian" class="page"><div class="pagehead"><div><h2>Penilaian Kurikulum Merdeka Play Group</h2><p class="sub">Kelola Elemen CP dan TP, lalu isi penilaian sesuai pengamatan.</p></div></div>
 <div class="card" style="margin-bottom:15px"><details id="cpManager"><summary style="font-weight:800;cursor:pointer">⚙️ Kelola Elemen CP & Tujuan Pembelajaran (TP)</summary><p class="hint">Nama elemen dan TP dapat diedit. TP yang dinonaktifkan disembunyikan dari penilaian baru, tetapi data penilaian lama tetap dipertahankan.</p><div id="cpManagerContent"></div><div class="row"><button class="btn pink" type="button" onclick="saveCPStructure()">💾 Simpan Perubahan CP & TP</button><button class="btn" type="button" onclick="resetCPStructure()">Pulihkan Struktur Awal</button></div></details></div>
 <div class="card"><div class="grid"><div class="field col-6"><label>Peserta didik *</label><select id="crStudent" class="control"></select></div><div class="field col-3"><label>Tahun pelajaran</label><input id="crYear" class="control"></div><div class="field col-3"><label>Semester</label><select id="crSemester" class="control"><option>Semester 1</option><option>Semester 2</option></select></div></div>
@@ -399,6 +399,7 @@ function printStudentIdentity(id) {
   const parents = db.parents[student.id] || {};
   const ayah = parents.ayah || {};
   const ibu = parents.ibu || {};
+  const wali = parents.wali || {};
   const school = db.school || {};
 
   const field = (label, value) => `
@@ -441,11 +442,12 @@ function printStudentIdentity(id) {
     return;
   }
 
-  const namaLembagaCetak = [student.kelas || "Play Group", school.nama || ""]
-    .map(x => String(x).trim())
-    .filter(Boolean)
-    .join(" ")
-    .toLocaleUpperCase("id-ID");
+  const kelasCetak = String(student.kelas || "Play Group").trim();
+  let namaSekolahCetak = String(school.nama || "").trim();
+  if (kelasCetak.toLocaleLowerCase("id-ID") === "play group" && namaSekolahCetak.toLocaleLowerCase("id-ID").startsWith("play group")) {
+    namaSekolahCetak = namaSekolahCetak.replace(/^play\s*group\s*/i, "").trim();
+  }
+  const namaLembagaCetak = [kelasCetak, namaSekolahCetak].filter(Boolean).join(" ").toLocaleUpperCase("id-ID");
 
   printWindow.document.write(`
     <!DOCTYPE html>
@@ -580,8 +582,7 @@ body[data-gender="P"]{--frame:#e6a4c5;--frame-soft:#fff0f7;--frame-accent:#c56f9
       <table>
         ${field("Nama lengkap", student.nama)}
         ${field("Nama panggilan", student.panggilan)}
-        ${field("Nomor Induk / NISN", student.nisn)}
-        
+        ${field("Nomor Induk Siswa", student.nisn)}
         ${field("Jenis kelamin", student.jk === "P" ? "Perempuan" : "Laki-laki")}
         ${field("Tempat lahir", student.tempat)}
         ${field("Tanggal lahir", student.tgl)}
@@ -597,7 +598,8 @@ body[data-gender="P"]{--frame:#e6a4c5;--frame-soft:#fff0f7;--frame-accent:#c56f9
       <h3>II. IDENTITAS ORANG TUA</h3>
 
       ${parentFields("A. AYAH / WALI", ayah)}
-      ${parentFields("B. IBU / WALI", ibu)}
+      ${parentFields("B. IBU", ibu)}
+      ${parentFields("C. WALI", wali)}
 
       <div class="footer">
 
@@ -773,28 +775,20 @@ function renderParentForm(){let sid=val('parentStudent'),p=(db.parents[sid]||{})
 function saveParent(){let sid=val('parentStudent');if(!sid){alert('Tambahkan peserta didik terlebih dahulu.');return}db.parents[sid]=db.parents[sid]||{};let obj={};parentFields[parentTab].forEach(([k])=>obj[k]=val('p_'+k));db.parents[sid][parentTab]=obj;saveDB();alert('Data '+parentTab+' tersimpan.')}
 function downloadParentTemplate(){
  if(typeof XLSX==='undefined'){alert('Fitur Excel belum termuat. Periksa koneksi internet lalu muat ulang aplikasi.');return;}
- const fields=['Nama','Tempat lahir','Tanggal lahir','Pendidikan','Pekerjaan','Agama','Alamat'];
- const headers=['ID Siswa','NIS/NISN','Nama Siswa',...['Ayah','Ibu','Wali'].flatMap(role=>fields.map(f=>role+' - '+f))];
- const rows=db.students.map(st=>{const p=db.parents[st.id]||{};return [st.id,st.nisn||'',st.nama,...['ayah','ibu','wali'].flatMap(role=>{const d=p[role]||{};return ['nama','tempat','tgl','pendidikan','pekerjaan','agama','alamat'].map(k=>d[k]||'')})]});
- const wb=XLSX.utils.book_new(),ws=XLSX.utils.aoa_to_sheet([headers,...rows]);
- ws['!cols']=[{wch:30},{wch:18},{wch:28},...headers.slice(3).map(()=>({wch:22}))];
- XLSX.utils.book_append_sheet(wb,ws,'Data Wali Murid');
- const help=XLSX.utils.aoa_to_sheet([['PETUNJUK PENGISIAN'],['Nama siswa sudah terisi otomatis dari Data Peserta Didik. Jangan mengubah ID Siswa, NIS/NISN, dan Nama Siswa.'],['Isi data ayah, ibu, dan/atau wali pada baris siswa yang sesuai.'],['Tanggal lahir gunakan format YYYY-MM-DD.'],['Impor hanya memperbarui data wali murid; tidak menambah atau menggandakan data siswa.'],['Kolom yang dikosongkan tidak akan menghapus data yang sudah tersimpan.']]);
- XLSX.utils.book_append_sheet(wb,help,'Petunjuk');XLSX.writeFile(wb,'Template_Data_Wali_Murid.xlsx');
+ const fields=[['Nama','nama'],['Tempat lahir','tempat'],['Tanggal lahir','tgl'],['Pendidikan','pendidikan'],['Pekerjaan','pekerjaan'],['Agama','agama'],['Alamat','alamat']];
+ const headers=['ID Siswa','Nomor Induk Siswa','Nama Siswa',...['Ayah','Ibu','Wali'].flatMap(role=>fields.map(([label])=>role+' - '+label))];
+ const rows=db.students.map(st=>{const p=db.parents[st.id]||{};return [st.id,st.nisn||'',st.nama,...['ayah','ibu','wali'].flatMap(role=>fields.map(([,key])=>(p[role]||{})[key]||''))]});
+ const wb=XLSX.utils.book_new(),ws=XLSX.utils.aoa_to_sheet([headers,...rows]);ws['!cols']=headers.map((_,i)=>({wch:i===0?28:i===2?28:22}));XLSX.utils.book_append_sheet(wb,ws,'Data Wali Murid');
+ const help=XLSX.utils.aoa_to_sheet([['PETUNJUK PENGISIAN'],['Nama siswa terisi otomatis dari Data Peserta Didik. Jangan mengubah ID Siswa, Nomor Induk Siswa, dan Nama Siswa.'],['Isi data ayah, ibu, dan/atau wali pada baris siswa yang sesuai.'],['Tanggal lahir gunakan format YYYY-MM-DD.'],['Kolom kosong tidak akan menghapus data lama.'],['Impor hanya memperbarui data wali murid; tidak menambah siswa baru.']]);XLSX.utils.book_append_sheet(wb,help,'Petunjuk');XLSX.writeFile(wb,'Template_Data_Wali_Murid.xlsx');
 }
 function importParentExcel(event){
  const file=event.target.files?.[0];if(!file)return;if(typeof XLSX==='undefined'){alert('Fitur Excel belum termuat.');event.target.value='';return;}
- const reader=new FileReader();reader.onload=()=>{try{
-  const wb=XLSX.read(reader.result,{type:'array'}),ws=wb.Sheets['Data Wali Murid']||wb.Sheets[wb.SheetNames[0]];if(!ws)throw Error('Sheet Data Wali Murid tidak ditemukan.');
-  const rows=XLSX.utils.sheet_to_json(ws,{defval:'',raw:false});if(!rows.length)throw Error('Tidak ada baris data untuk diimpor.');
-  const keyMap={'Nama':'nama','Tempat lahir':'tempat','Tanggal lahir':'tgl','Pendidikan':'pendidikan','Pekerjaan':'pekerjaan','Agama':'agama','Alamat':'alamat'};let updated=0,unmatched=[];
-  rows.forEach(row=>{let st=db.students.find(x=>String(x.id)===String(row['ID Siswa']||''));if(!st&&row['NIS/NISN'])st=db.students.find(x=>String(x.nisn||'').trim()===String(row['NIS/NISN']).trim());if(!st){if(row['Nama Siswa'])unmatched.push(String(row['Nama Siswa']));return;}
-   db.parents[st.id]=db.parents[st.id]||{};let changed=false;
-   ['Ayah','Ibu','Wali'].forEach(role=>{const key=role.toLowerCase(),obj={...(db.parents[st.id][key]||{})};let has=false;Object.entries(keyMap).forEach(([label,prop])=>{const v=row[role+' - '+label];if(v!==undefined&&String(v).trim()!==''){obj[prop]=String(v).trim();has=true;}});if(has){db.parents[st.id][key]=obj;changed=true;}});
-   if(changed)updated++;
-  });
-  saveDB();renderParentForm();let msg=`Berhasil memperbarui data wali murid untuk ${updated} siswa. Tidak ada siswa baru yang dibuat.`;if(unmatched.length)msg+=`\nBaris tidak cocok: ${unmatched.join(', ')}`;alert(msg);
- }catch(err){alert('Gagal mengimpor Excel: '+err.message)}finally{event.target.value='';}};reader.readAsArrayBuffer(file);
+ const reader=new FileReader();reader.onload=()=>{try{const wb=XLSX.read(reader.result,{type:'array'}),ws=wb.Sheets['Data Wali Murid']||wb.Sheets[wb.SheetNames[0]];if(!ws)throw Error('Sheet Data Wali Murid tidak ditemukan.');const rows=XLSX.utils.sheet_to_json(ws,{defval:'',raw:false});if(!rows.length)throw Error('Tidak ada baris data.');
+  const fields=[['Nama','nama'],['Tempat lahir','tempat'],['Tanggal lahir','tgl'],['Pendidikan','pendidikan'],['Pekerjaan','pekerjaan'],['Agama','agama'],['Alamat','alamat']];let updated=0,unmatched=[];
+  rows.forEach(row=>{let st=db.students.find(x=>String(x.id)===String(row['ID Siswa']||''));if(!st&&row['Nomor Induk Siswa'])st=db.students.find(x=>String(x.nisn||'').trim()===String(row['Nomor Induk Siswa']).trim());if(!st){if(row['Nama Siswa'])unmatched.push(String(row['Nama Siswa']));return;}let changed=false;db.parents[st.id]=db.parents[st.id]||{};
+   ['Ayah','Ibu','Wali'].forEach(role=>{const key=role.toLowerCase(),obj={...(db.parents[st.id][key]||{})};let has=false;fields.forEach(([label,prop])=>{const v=row[role+' - '+label];if(v!==undefined&&String(v).trim()!==''){obj[prop]=String(v).trim();has=true;}});if(has){db.parents[st.id][key]=obj;changed=true;}});if(changed)updated++;
+  });saveDB();renderParentForm();let msg=`Data wali murid berhasil diperbarui untuk ${updated} siswa. Tidak ada siswa baru yang dibuat.`;if(unmatched.length)msg+='\nNama yang tidak cocok: '+unmatched.join(', ');alert(msg);
+ }catch(err){alert('Gagal mengimpor Excel: '+err.message);}finally{event.target.value='';}};reader.readAsArrayBuffer(file);
 }
 function resetAspectForm(){['aspectId','aspectNama','aspectKeterangan','templateBSB','templateBSH','templateMB','templateBB'].forEach(x=>setv(x,''))}
 function saveAspect(){let nama=val('aspectNama');if(!nama){alert('Nama aspek wajib diisi.');return}let obj={id:val('aspectId')||id(),nama,keterangan:val('aspectKeterangan'),templates:{BSB:val('templateBSB'),BSH:val('templateBSH'),MB:val('templateMB'),BB:val('templateBB')}};let idx=db.aspects.findIndex(a=>a.id===obj.id);if(idx>=0)db.aspects[idx]=obj;else db.aspects.push(obj);resetAspectForm();saveDB();alert('Aspek dan templat narasi tersimpan.')}
@@ -955,7 +949,7 @@ function saveTeacherNote(){
  saveDB();if($('reportStudent').value===sid)renderReport();
  alert('Catatan guru berhasil disimpan dan akan ditampilkan pada preview serta hasil cetak rapor.');
 }
-function renderReport(){let sid=val('reportStudent'),s=student(sid);if(!s){$('reportPaper').classList.add('hidden');$('reportPlaceholder').classList.remove('hidden');return}$('reportPaper').classList.remove('hidden');$('reportPlaceholder').classList.add('hidden');let sc=db.school||{},year=val('reportYear')||sc.tahun||'',sem=val('reportSemester')||sc.semester||'';$('rSchool').textContent=sc.nama||'PAUD YASTAMU';$('rProvince').textContent='';$('rAddress').textContent=[sc.alamat,sc.desa,sc.kecamatan,sc.kota,sc.provinsi].filter(Boolean).join(', ');$('rSchoolNumbers').textContent=[sc.nsm?'NSM: '+sc.nsm:'',sc.npsn?'NPSN: '+sc.npsn:''].filter(Boolean).join('     |     ');[['rLogoLeft','logoLeft'],['rLogoRight','logoRight']].forEach(([i,k])=>{let im=$(i);if(sc[k]){im.src=sc[k];im.classList.remove('hidden')}else{im.removeAttribute('src');im.classList.add('hidden')}});$('rLevel').textContent='Tingkat: '+(s.kelas||'Play Group');$('rPeriod').textContent=`Tahun Pelajaran ${year} · ${sem}`;$('reportWatermark').textContent=sc.watermark||sc.nama||'PAUD YASTAMU';let p=db.parents[sid]||{};$('rIdentity').innerHTML=`<table class="report-table"><tbody><tr><td><b>Nama lengkap</b></td><td>${esc(s.nama)}</td><td><b>NIS/NISN</b></td><td>${esc(s.nisn)}</td></tr><tr><td><b>Tempat/tanggal lahir</b></td><td>${esc(s.tempat)}${s.tgl?' / '+esc(s.tgl):''}</td><td><b>Jenis kelamin</b></td><td>${s.jk==='P'?'Perempuan':'Laki-laki'}</td></tr><tr><td><b>Agama</b></td><td>${esc(s.agama)}</td><td><b>Kelas</b></td><td>${esc(s.kelas)}</td></tr><tr><td><b>Alamat</b></td><td colspan="3">${esc(s.alamat)}</td></tr><tr><td><b>Nama ayah</b></td><td>${esc(p.ayah?.nama)}</td><td><b>Nama ibu</b></td><td>${esc(p.ibu?.nama)}</td></tr></tbody></table>`;let as=db.assessments.filter(a=>a.studentId===sid&&(!a.year||a.year===year)&&(!a.semester||a.semester===sem));$('rAssessments').innerHTML=as.map(a=>`<tr><td>${esc(aspect(a.aspectId)?.nama||'Aspek dihapus')}</td><td>${esc(a.predicate)}</td><td>${esc(a.narrative)}</td></tr>`).join('')||emptyRow(3,'Belum ada penilaian untuk periode ini.');renderCurriculumPrint(sid,year,sem);let hs=db.hafalan.filter(h=>h.studentId===sid&&(!h.year||h.year===year)&&(!h.semester||h.semester===sem));
+function renderReport(){let sid=val('reportStudent'),s=student(sid);if(!s){$('reportPaper').classList.add('hidden');$('reportPlaceholder').classList.remove('hidden');return}$('reportPaper').classList.remove('hidden');$('reportPlaceholder').classList.add('hidden');let sc=db.school||{},year=val('reportYear')||sc.tahun||'',sem=val('reportSemester')||sc.semester||'';$('rSchool').textContent=sc.nama||'PAUD YASTAMU';$('rProvince').textContent='';$('rAddress').textContent=[sc.alamat,sc.desa,sc.kecamatan,sc.kota,sc.provinsi].filter(Boolean).join(', ');$('rSchoolNumbers').textContent=[sc.nsm?'NSM: '+sc.nsm:'',sc.npsn?'NPSN: '+sc.npsn:''].filter(Boolean).join('     |     ');[['rLogoLeft','logoLeft'],['rLogoRight','logoRight']].forEach(([i,k])=>{let im=$(i);if(sc[k]){im.src=sc[k];im.classList.remove('hidden')}else{im.removeAttribute('src');im.classList.add('hidden')}});$('rLevel').textContent='Tingkat: '+(s.kelas||'Play Group');$('rPeriod').textContent=`Tahun Pelajaran ${year} · ${sem}`;$('reportWatermark').textContent=sc.watermark||sc.nama||'PAUD YASTAMU';let p=db.parents[sid]||{};$('rIdentity').innerHTML=`<table class="report-table"><tbody><tr><td><b>Nama lengkap</b></td><td>${esc(s.nama)}</td><td><b>Nomor Induk Siswa</b></td><td>${esc(s.nisn)}</td></tr><tr><td><b>Tempat/tanggal lahir</b></td><td>${esc(s.tempat)}${s.tgl?' / '+esc(s.tgl):''}</td><td><b>Jenis kelamin</b></td><td>${s.jk==='P'?'Perempuan':'Laki-laki'}</td></tr><tr><td><b>Agama</b></td><td>${esc(s.agama)}</td><td><b>Kelas</b></td><td>${esc(s.kelas)}</td></tr><tr><td><b>Alamat</b></td><td colspan="3">${esc(s.alamat)}</td></tr><tr><td><b>Nama ayah</b></td><td>${esc(p.ayah?.nama)}</td><td><b>Nama ibu</b></td><td>${esc(p.ibu?.nama)}</td></tr>${p.wali?.nama?`<tr><td><b>Nama wali</b></td><td colspan="3">${esc(p.wali.nama)}</td></tr>`:''}</tbody></table>`;let as=db.assessments.filter(a=>a.studentId===sid&&(!a.year||a.year===year)&&(!a.semester||a.semester===sem));$('rAssessments').innerHTML=as.map(a=>`<tr><td>${esc(aspect(a.aspectId)?.nama||'Aspek dihapus')}</td><td>${esc(a.predicate)}</td><td>${esc(a.narrative)}</td></tr>`).join('')||emptyRow(3,'Belum ada penilaian untuk periode ini.');renderCurriculumPrint(sid,year,sem);let hs=db.hafalan.filter(h=>h.studentId===sid&&(!h.year||h.year===year)&&(!h.semester||h.semester===sem));
  const categoryOrder=['Surah','Hadits','Doa','Dinul Islam','Bahasa'];let hRows='';
  categoryOrder.forEach(cat=>{const group=hs.filter(h=>h.jenis===cat);if(!group.length)return;hRows+=`<tr class="report-category-row"><td colspan="2">${esc(cat==='Hadits'?'Hadis':cat)}</td></tr>`;hRows+=group.map(h=>`<tr><td>${esc(h.nama)}</td><td><span class="badge ${esc(h.predicate)}">${esc(h.predicate)}</span></td></tr>`).join('');});
  $('rHafalan').innerHTML=hRows||emptyRow(2,'Belum ada data hafalan untuk periode ini.');
