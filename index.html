@@ -444,12 +444,11 @@ function printStudentIdentity(id) {
     return;
   }
 
-  const kelasCetak = String(student.kelas || "Play Group").trim();
-  let namaSekolahCetak = String(school.nama || "").trim();
-  if (kelasCetak.toLocaleLowerCase("id-ID") === "play group" && namaSekolahCetak.toLocaleLowerCase("id-ID").startsWith("play group")) {
-    namaSekolahCetak = namaSekolahCetak.replace(/^play\s*group\s*/i, "").trim();
-  }
-  const namaLembagaCetak = [kelasCetak, namaSekolahCetak].filter(Boolean).join(" ").toLocaleUpperCase("id-ID");
+  const namaSekolahCetak = String(school.nama || "").trim();
+  const alamatKop = [school.alamat, school.desa, school.kecamatan, school.kabupatenKota, school.provinsi].filter(Boolean).join(", ");
+  const nomorKop = [school.nsm ? "NSM: " + school.nsm : "", school.npsn ? "NPSN: " + school.npsn : ""].filter(Boolean).join("     |     ");
+  const logoKiri = school.logoLeft ? `<img src="${esc(school.logoLeft)}" alt="Logo kiri">` : "";
+  const logoKanan = school.logoRight ? `<img src="${esc(school.logoRight)}" alt="Logo kanan">` : "";
 
   printWindow.document.write(`
     <!DOCTYPE html>
@@ -468,11 +467,16 @@ function printStudentIdentity(id) {
           font-size: 11px;
         }
 
-        h2 {
-          text-align: center;
-          font-size: 17px;
-          margin-bottom: 18px;
-        }
+        .report-letterhead{display:grid;grid-template-columns:92px minmax(0,1fr) 92px;align-items:center;gap:12px;min-height:112px;padding:5px 8px 12px;border-bottom:4px double #333;margin-bottom:16px;break-inside:avoid;page-break-inside:avoid}
+        .report-logo-slot{width:86px;height:86px;display:flex;align-items:center;justify-content:center;margin:auto}
+        .report-logo-slot img{max-width:100%;max-height:100%;object-fit:contain}
+        .report-school-text{text-align:center;min-width:0}
+        .report-province{font-size:13px;font-weight:800;letter-spacing:.5px;margin-bottom:3px}
+        .report-kicker{font-size:11px;font-weight:bold}
+        .report-school-text h2{margin:5px 0;font-size:20px;text-align:center}
+        .report-school-text p{margin:4px 0;font-size:12px}
+        .identity-title{text-align:center;font-size:15px;font-weight:bold;margin:16px 0 18px}
+        @media print{.report-letterhead{break-inside:avoid;page-break-inside:avoid}.report-school-text h2{font-size:19px}}
 
         h3 {
           font-size: 12px;
@@ -577,8 +581,19 @@ body[data-gender="P"]{--frame:#e6a4c5;--frame-soft:#fff0f7;--frame-accent:#c56f9
 
     <body>
 
-      <h2>IDENTITAS PESERTA DIDIK<br>${esc(namaLembagaCetak)}</h2>
+      <header class="report-letterhead">
+        <div class="report-logo-slot">${logoKiri}</div>
+        <div class="report-school-text">
+          <div class="report-kicker">LAPORAN PERKEMBANGAN ANAK USIA DINI</div>
+          <div class="report-province">${esc(school.provinsi || "")}</div>
+          <h2>${esc(namaSekolahCetak || "NAMA SEKOLAH")}</h2>
+          <p>${esc(alamatKop)}</p>
+          <p>${esc(nomorKop)}</p>
+        </div>
+        <div class="report-logo-slot">${logoKanan}</div>
+      </header>
 
+      <div class="identity-title">IDENTITAS PESERTA DIDIK</div>
       <h3>I. IDENTITAS ANAK</h3>
 
       <table>
